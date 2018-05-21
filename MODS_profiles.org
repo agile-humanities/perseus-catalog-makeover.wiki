@@ -1,0 +1,7 @@
+* MODS Profiles
+  These are prescriptions for encoding Perseus Catalog entries in MODS.  
+
+** Background
+   MODS records encode information about /Manifestations/. 
+** Singletons
+** Collections
