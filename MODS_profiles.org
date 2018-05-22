@@ -1,7 +1,74 @@
-* MODS Profiles
-  These are prescriptions for encoding Perseus Catalog entries in MODS.  
+These are prescriptions for encoding Perseus Catalog entries in MODS.  
 
-** Background
-   MODS records encode information about /Manifestations/. 
-** Singletons
-** Collections
+* Background
+  Following the FRBR model, MODS records encode information about /Manifestations/, and manifestations carry /expressions/ of /works/.[fn:1]  Earlier versions of Perseus's catalog blurred the distinction between manifestations and expressions, with the same CTS URN standing in for both.  In the current scheme, CTS URNs represent expressions, which may be carried by one or more manifestations; similarly, a single manifestation may carry more than one expression (as in the case of an edition with a side-by-side translation, or a collection.
+
+  This document does not pretend to provide complete guidance for cataloging Perseus-related materials. It focuses on describing a method by which information about works and expressions may be encoded in MODS /constituents/. MODS constituents enable a recursive expression of metadata:
+
+  - It permits catalogers to associate detailed information at the proper level, including traditional descriptive cataloging and the location of electronic copies
+  - It enables users to search for books that contain particular expressions.
+
+
+  We see this MODS/MADS solution as an interim step towards a knowledge base of linked open data, expressed using the FRBRoo ontology.
+
+* MODS Elements
+
+** relatedItem
+   <relatedItem type='constituent'> is the skeletal foundation for the encoding.  It is used to encode both structural (volumes, books, sections) and logical constituents (works, expressions).  The role of the constituent is expressed using the /otherType/ attribute, which can have three values:
+
+   - structural
+   - work
+   - expression
+*** Structural Constituents
+    Structural constituents may be further specified with the <part> element:
+   
+   #+BEGIN_SRC xml
+     <relatedItem type='constituent' otherType='structural'>
+       <part type='volume'>
+	 <detail>
+	   <caption>Volume</caption>
+	   <number>1</number>
+	 </detail>
+       </part>
+     </relatedItem>
+   #+END_SRC
+
+    Structural constituents may be nested:
+
+   #+BEGIN_SRC xml
+	  <relatedItem type='constituent' otherType='structural'>
+	    <part type='volume'>
+	      <detail>
+		<caption>Volume</caption>
+		<number>1</number>
+	      </detail>
+	    </part>
+	    <relatedItem type='constituent' otherType='structural'>
+	      <part type='book'>
+		<detail>
+		  <caption>Book</caption>
+		  <number>1</number>
+		</detail>
+	      </part>
+	    </relatedItem>
+	  </relatedItem>
+   #+END_SRC
+
+*** Logical Constituents
+    Logical constituents encode the works and expressions being carried by the manifestation.  They always have an associated CTS URN.  Expression constituents may (must?) be nested within work constituents.
+
+    #+BEGIN_SRC xml
+      <relatedItem type='constituent' otherType='work'>
+	<identifier type='ctsurn'>urn:cts:latinLit:phi0914.phi001:1</identifier>
+	<relatedItem type='constituent' otherType='expression'>
+	  <identifier type='ctsurn'>urn:cts:latinLit:phi0914.phi001:1.lat28</identifier>
+	</relatedItem>
+	<relatedItem type='constituent' otherType='expression'>
+	  <identifier type='ctsurn'>urn:cts:latinLit:phi0914.phi001:1.eng17</identifier>
+	</relatedItem>
+      </relatedItem>
+    #+END_SRC
+
+* Footnotes
+
+[fn:1] In the FRBRoo model, MODS records encode information about /Manifestation Prototypes/.
