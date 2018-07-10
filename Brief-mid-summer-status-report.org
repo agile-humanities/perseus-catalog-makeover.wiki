@@ -1,0 +1,41 @@
+   It's now mid-summer and time to take stock of progress.
+
+   Alison & I are making our way through the MODS conversion.  Alison
+   is reviewing the conversion of the existing records, and I'm
+   working over the backlog in catalog_pending.  Several issues to
+   keep in mind as we go forward:
+
+   1) The format for representing expressions & manifestations as MODS
+      relatedItems is still fluid, so there will almost certainly need
+      to be some consistency checking once we're done.
+   2) There are numerous records in catalog_pending without CTSURNs;
+      those will need to be added.
+
+   I expect to be done with the catalog_pending records in the next
+   two weeks, max.
+
+
+   Agile has set up an eXist instance for me to use, so as the
+   lightweight catalog viewer gets on its feet and the records gel,
+   I'll be able to put them there for Alison (and Greg) to review.  I
+   haven't spent much time on the viewer yet because the records are
+   still being converted and the LOD facilities aren't ready (see
+   below) but I expect to be able to turn my attention to it soon.
+   The heart of this viewer is the XSLT that displays the MODS to the
+   user; I've done some rough work, but Alison & I need to do some
+   design work.
+
+
+   The RDF/LOD work has stalled, in large part because I'm on the
+   fence about how to serve the data.  I have Jena working on my OSX
+   machine and I've been able to query it for data, but Matteo has
+   been using Virtuoso, and it would be certainly be good to unify on
+   a single platform if possible.  I've installed Virtuoso on my
+   machine but haven't experimented with it yet.
+
+   There is also the question of adding inferencing to the ontology.
+   I need to dig a bit deeper into OWL and Virtuoso's support for
+   reasoners/inference engines.  I think this is simply a matter of my
+   learning how to make those features work, so I don't anticipate any
+   development per se on that front; the real work will be developing
+   the SPARQL queries to support catalog queries.
