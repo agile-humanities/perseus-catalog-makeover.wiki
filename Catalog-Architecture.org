@@ -1,0 +1,4 @@
+The new catalog serves several classes of client:
+
+1. Casual users who wish to browse editions of Greek and Latin texts
+1. Casual users who wish to discover an online edition of a particular Latin or Greek text
