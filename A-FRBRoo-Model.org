@@ -1,14 +1,6 @@
 Goal: to integrate expression-, publcation, and manifestation-level
 knowledge with the hucit kb.
 
-   #+BEGIN_SRC plantuml :file fig1.png
-     Work -- Expression : realises
-     Expression -- Publication_Expression : incorporates
-     Publication_Expression -- Manifestation_Product_Type : should_carry
-   #+END_SRC
-
-   #+RESULTS:
-   [[file:tryout.png]]
 
 * Overview of hucit model
   Works have PURLs that link to http://nlp.dainst.org:8080/hucit/.
