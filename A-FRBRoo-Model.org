@@ -1,114 +1,114 @@
-#+BEGIN_SRC n3
-@prefix :  <http://erlangen-crm.org/efrbroo/> .
-@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema: <http://schema.org/> .
-@prefix pcat: <http://catalog.perseus.org/> .
-@prefix tlg: <http://catalog.perseus.org/works/tlg/> .
-@prefix author: <http://catalog.perseus.org/authors/> .
-@prefix work: <http://catalog.perseus.org/works/> .
-@prefix expression: <http://catalog.perseus.org/expressions/> .
-@prefix viaf : <http://viaf.org/viaf/> .
+Goal: to integrate expression-, publcation, and manifestation-level
+knowledge with the hucit kb.
 
- viaf:20962036 a :F10_Person ;
-				 rdfs:label "Aristophanes"@en ;
-				 schema:sameAs author:202.1 .
+   #+BEGIN_SRC plantuml :file fig1.png
+     Work -- Expression : realises
+     Expression -- Publication_Expression : incorporates
+     Publication_Expression -- Manifestation_Product_Type : should_carry
+   #+END_SRC
 
-# The notional text group comprising the works of Aristophanes.
-tlg:0019 a :F15_Complex_Work ;
-	 rdfs:label "Text Group: Aristophanes"@en .
+   #+RESULTS:
+   [[file:tryout.png]]
 
-# Wasps is a Work that is part of the Works of Aristophanes. We
-# relate Aristophanes to the work via a Work Conception, which
-# seems more general than via a self-contained expression,
-# especially for an ancient author.
-tlg:0019.004 a :F1_Work ;
-	     rdfs:label "Vespae - the Work"@en ;
-	     :R10i_is_member_of tlg:0019 ;
-	     :R16i_initiated_by [
-				a :F27_Work_Conception ;
-				:P14_carried_out_by viaf:20962036
-				] .
+* Overview of hucit model
+  Works have PURLs that link to http://nlp.dainst.org:8080/hucit/.
+  #+BEGIN_SRC n3
+    @prefix rdf:	<http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix ns1:	<http://erlangen-crm.org/efrbroo/> .
+    @prefix ns1160:	<http://purl.org/hucit/kb/works/1619/> .
+    @prefix ns6740:	<http://purl.org/hucit/kb/types/> .
 
-# Likewise, Birds is a Work that is part of the Works of Aristophanes.
-tlg:0019.006 a :F1_Work ;
-	     rdfs:label "Aves - the Work"@en ;
-	     :R10i_is_member_of tlg:0019 ;
-	     :R16i_initiated_by [
-				a :F27_Work_Conception ;
-				:P14_carried_out_by viaf:20962036
-				] .	     			
+    <http://purl.org/hucit/kb/works/1619>	rdf:type	ns1:F1_Work .
+    ns1160:abbr	rdf:type	ns3:E41_Appellation .
+    ns1160:title	rdfs:label	"Vespae"@la .
+    ns1160:cts_urn	rdf:type	ns3:E42_Identifier .
+    ns1160:title	rdf:type	ns1:E35_Title .
+    ns1160:creation_event	rdf:type	ns1:F27_Work_Conception .
+    ns1160:title	rdfs:label	"Die Wespen"@de .
+    ns1160:title	rdfs:label	"Las avispas"@es .
+    ns1160:title	rdfs:label	"Le vespe"@it .
+    ns1160:title	rdfs:label	"Les Guêpes"@fr .
+    ns1160:title	rdfs:label	"The Wasps"@en .
+    ns1160:abbr	rdfs:label	"V." .
+    ns1160:title	rdfs:label	"Vespae"@la .
+    ns1160:cts_urn	rdfs:label	"urn:cts:greekLit:tlg0019.tlg004" .
+    ns1160:title	ns3:P139_has_alternative_form	ns1160:abbr .
+    <http://purl.org/hucit/kb/works/1619>	ns3:P1_is_identified_by	ns1160:cts_urn .
+    ns1160:cts_urn	ns3:P2_has_type	ns6740:CTS_URN .
+    ns1160:abbr	ns3:P2_has_type	ns6740:abbreviation .
+    <http://purl.org/hucit/kb/works/1619>	ns1:P102_has_title	ns1160:title .
+    <http://purl.org/hucit/kb/authors/765>	ns1:P14i_performed	ns1160:creation_event .
+    ns1160:creation_event	ns1:R16_initiated	<http://purl.org/hucit/kb/works/1619> .
+  #+END_SRC
 
+  HuCit does not explicitly model Textgroups. The CTS URNs for
+  TextGroups are used as identifiers for authors; e.g.
 
-# Benjamin Bickley Rogers created editions of these works.
-viaf:22214304 a :F10_Person;
-				rdfs:label "Benjamin Bickley Rogers"@en .
+  #+BEGIN_SRC n3
+    @prefix ns609:	<http://purl.org/hucit/kb/authors/765/> .
+    ns609:cts_urn	rdfs:label	"urn:cts:greekLit:tlg0019" .
+  #+END_SRC
 
+* Adding Perseus catalog information
+  To that we would now add the following:
 
-expression:tlg0019.004.opp-grc2 a :F22_Self_Contained_Expression ;
-			  rdfs:label "text of Rogers edition of Vespae"@en ;
-			  :R9i_realises tlg:0019.004 ;
-			  :P72_has_language <http://id.loc.gov/vocabulary/languages/grc> ;
-			  :R17i_was_created_by [
-					       a :F28_Expression_Creation ;
-					       :P14_carried_out_by viaf:22214304 ;
-					       ] .
+  #+BEGIN_SRC n3
+    @prefix :	<http://erlangen-crm.org/efrbroo/> .
+    @prefix viaf: <http://viaf.org/viaf/> .
+    @prefix work: <http://catalog.perseus.org/works/> .
+    @prefix expression: <http://catalog.perseus.org/expressions/> .
 
-expression:tlg0019.006.opp-grc1 a :F22_Self_Contained_Expression ;
-			  rdfs:label "text of Rogers edition of Aves"@en ;
-			  :R9i_realises tlg:0019.006 ;
-			  :P72_has_language <http://id.loc.gov/vocabulary/languages/grc> ;
-			  :R17i_was_created_by [
-					       a :F28_Expression_Creation ;
-					       :P14_carried_out_by viaf:22214304 ;
-					       ] .
+    # Benjamin Bickley Rogers created an edition of the Wasps.
+    viaf:22214304 a :F10_Person;
+		  rdfs:label "Benjamin Bickley Rogers"@en .
 
-# Rogers also wrote English translations. These are separate, derivative works.
-work:tlg0019.004.F1-1 a :F1_Work ;
-		      rdfs:label "Rogers translation of Wasps"@en ;
-		      :R2_is_derivative_of tlg:0019.004 ;
-		      :R16i_initiated_by [
-					 a :F27_Work_Conception ;
-					 :P14_carried_out_by viaf:20962036
-					 ] .
+    expression:1 a :F22_Self_Contained_Expression ;
+			      rdfs:label "text of Rogers edition of Vespae"@en ;
+			      :R9i_realises <http://purl.org/hucit/kb/works/1619> ;
+			      :P72_has_language <http://id.loc.gov/vocabulary/languages/grc> ;
+			      :R17i_was_created_by [
+						   a :F28_Expression_Creation ;
+						   :P14_carried_out_by viaf:22214304 ;
+						   ] .
 
-expression:tlg0019.004.opp-eng1 a :F22_Self_Contained_Expression ;
-			  rdfs:label "text of Rogers translation of Wasps"@en ;
-			  :R91_realises work:tlg0019.004.F1-1 ;
-			  :P72_has_language <http://id.loc.gov/vocabulary/languages/eng> ;
-			  :R17i_was_created_by [
-					       a :F28_Expression_Creation ;
-					       :P14_carried_out_by viaf:22214304
-					       ] .
+    # Rogers also wrote an English translation. It is a separate, derivative work.
+    work:1 a :F1_Work ;
+	   rdfs:label "Rogers translation of Wasps"@en ;
+	   :R2_is_derivative_of <http://purl.org/hucit/kb/works/1619> .
 
-work:tlg0019.006.F1-1 a :F1_Work ;
-		      rdfs:label "Rogers translation of Birds"@en ;
-		      :R2_is_derivative_of tlg:0019.006 ;
-		      :R16i_initiated_by [
-					 a :F27_Work_Conception ;
-					 :P14_carried_out_by viaf:20962036
-					 ] .
+    expression:2 a :F22_Self_Contained_Expression ;
+			      rdfs:label "text of Rogers translation of Wasps"@en ;
+			      :R9i_realises work:1 ;
+			      :P72_has_language <http://id.loc.gov/vocabulary/languages/eng> ;
+			      :R17i_was_created_by [
+						   a :F28_Expression_Creation ;
+						   :P14_carried_out_by viaf:22214304
+						   ] .
 
-expression:tlg0019.006.opp-eng1 a :F22_Self_Contained_Expression ;
-			  rdfs:label "text of Rogers translation of Birds"@en ;
-			  :R91_realises work:tlg0019.006F1-1 ;
-			  :P72_has_language <http://id.loc.gov/vocabulary/languages/eng> ;
-			  :R17i_was_created_by [
-					       a :F28_Expression_Creation ;
-					       :P14_carried_out_by viaf:22214304
-					       ] .
+    # On the publication side, there is a publication expression of the Rogers edition,
+    # which incorporates both his edition of the Greek and his translation.
+    expression:3 a :F24_Publication_Expression ;
+		    :P165_incorporates expression:1 ,
+				       expression:2 .
 
 
+    <http://www.worldcat.org/oclc/688794> a :F3_Manifestation_Product_Type ;
+					  :CLR6_should_Carry expression:3 .
+  #+END_SRC
 
-# On the publication side, there is a publication expression of the Rogers edition.
-expression:rogers_F24-1 a :F24_Publication_Expression ;
-		:P165_incorporates expression:tlg0019.004.opp-grc2 ,
-				   expression:tlg0019.006.opp-grc1 ,
-				   expression:tlg0019.004.opp-eng1 ,
-				   expression:tlg0019.006.opp-eng1 .
-
-
-<http://www.worldcat.org/oclc/688794> a :F3_Manifestation_Product_Type ;
-				      :CLR6_should_Carry expression:rogers_F24-1 .
-
-# The Perseus encoding also carries the same expression?
-#+END_SRC
+* Queries  
+  #+BEGIN_SRC sparql
+    prefix efrbroo:  <http://erlangen-crm.org/efrbroo/> 
+    select distinct ?book
+    where {
+      { ?e efrbroo:R9i_realises <http://purl.org/hucit/kb/works/1619> . }
+	 union
+	 {
+	    ?w efrbroo:R2_is_derivative_of <http://purl.org/hucit/kb/works/1619> .
+	   ?e efrbroo:R9i_realises ?w .       
+	 }
+  
+      { ?pe   efrbroo:P165_incorporates ?e . }
+      { ?book efrbroo:CLR6_should_carry ?pe . }
+      }
+  #+END_SRC
