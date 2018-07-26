@@ -16,14 +16,15 @@ These are prescriptions for encoding Perseus Catalog entries in MODS.
 ** relatedItem
    <relatedItem type='constituent'> is the skeletal foundation for the encoding.  It is used to encode both structural (volumes, books, sections) and logical constituents (works, expressions).  The role of the constituent is expressed using the /otherType/ attribute, which can have three values:
 
-   - structural
+   - structure
    - work
    - expression
+
 *** Structural Constituents
     Structural constituents may be further specified with the <part> element:
    
    #+BEGIN_SRC xml
-     <relatedItem type='constituent' otherType='structural'>
+     <relatedItem type='constituent' otherType='structure'>
        <part type='volume'>
 	 <detail>
 	   <caption>Volume</caption>
@@ -33,17 +34,19 @@ These are prescriptions for encoding Perseus Catalog entries in MODS.
      </relatedItem>
    #+END_SRC
 
+   In the case of multi-volume works that have been published serially, further volume-specific information (editors; dates of publication; OCLC numbers; etc.) may be included.
+
     Structural constituents may be nested:
 
    #+BEGIN_SRC xml
-	  <relatedItem type='constituent' otherType='structural'>
+	  <relatedItem type='constituent' otherType='structure'>
 	    <part type='volume'>
 	      <detail>
 		<caption>Volume</caption>
 		<number>1</number>
 	      </detail>
 	    </part>
-	    <relatedItem type='constituent' otherType='structural'>
+	    <relatedItem type='constituent' otherType='structure'>
 	      <part type='book'>
 		<detail>
 		  <caption>Book</caption>
@@ -68,6 +71,9 @@ These are prescriptions for encoding Perseus Catalog entries in MODS.
 	</relatedItem>
       </relatedItem>
     #+END_SRC
+
+**** Structuring Logical Constituents
+     Logical structure and physical structure may intertwine in complicated ways.  A logical work, for example, may be divided into sections (e.g., the books of the Odyssey) may be published in several volumes. 
 
 * Footnotes
 

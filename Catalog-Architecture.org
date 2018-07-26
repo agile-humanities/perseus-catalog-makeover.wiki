@@ -1,4 +1,27 @@
-The new catalog serves several classes of client:
+* Components
+  PCAT has two major components:
 
-1. Casual users who wish to browse editions of Greek and Latin texts
-1. Casual users who wish to discover an online edition of a particular Latin or Greek text
+  1) A register of bibliographic items
+  2) A knowledge base of bibliographic relationships
+
+* User Profiles
+  PCAT serves several classes of user:
+
+  - Casual users who wish to browse editions of Greek and Latin
+     texts;
+  - Casual users who wish to discover an online edition of a
+    particular Latin or Greek text
+
+  These users will interact with the catalog through an HTML-based UI
+  (client).
+
+  - 
+
+* Some Sample Resources
+  - All the works by a particular author
+  - All English translations of a particular work
+
+
+* APIs & Services: Resource-Oriented Architecture (ROA)
+** ID resolver service
+   The catalog should be able to resolve all sorts of identifiers.
