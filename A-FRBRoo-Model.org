@@ -1,14 +1,6 @@
 Goal: to integrate expression-, publcation, and manifestation-level
 knowledge with the hucit kb.
 
-   #+BEGIN_SRC plantuml :file fig1.png
-     Work -- Expression : realises
-     Expression -- Publication_Expression : incorporates
-     Publication_Expression -- Manifestation_Product_Type : should_carry
-   #+END_SRC
-
-   #+RESULTS:
-   [[file:tryout.png]]
 
 * Overview of hucit model
   Works have PURLs that link to http://nlp.dainst.org:8080/hucit/.
@@ -63,13 +55,13 @@ knowledge with the hucit kb.
 		  rdfs:label "Benjamin Bickley Rogers"@en .
 
     expression:1 a :F22_Self_Contained_Expression ;
-			      rdfs:label "text of Rogers edition of Vespae"@en ;
-			      :R9i_realises <http://purl.org/hucit/kb/works/1619> ;
-			      :P72_has_language <http://id.loc.gov/vocabulary/languages/grc> ;
-			      :R17i_was_created_by [
-						   a :F28_Expression_Creation ;
-						   :P14_carried_out_by viaf:22214304 ;
-						   ] .
+                 rdfs:label "text of Rogers edition of Vespae"@en ;
+		 :R9i_realises <http://purl.org/hucit/kb/works/1619> ;
+		 :P72_has_language <http://id.loc.gov/vocabulary/languages/grc> ;
+		 :R17i_was_created_by [
+			   a :F28_Expression_Creation ;
+			   :P14_carried_out_by viaf:22214304 ;
+			   ] .
 
     # Rogers also wrote an English translation. It is a separate, derivative work.
     work:1 a :F1_Work ;
@@ -77,13 +69,13 @@ knowledge with the hucit kb.
 	   :R2_is_derivative_of <http://purl.org/hucit/kb/works/1619> .
 
     expression:2 a :F22_Self_Contained_Expression ;
-			      rdfs:label "text of Rogers translation of Wasps"@en ;
-			      :R9i_realises work:1 ;
-			      :P72_has_language <http://id.loc.gov/vocabulary/languages/eng> ;
-			      :R17i_was_created_by [
-						   a :F28_Expression_Creation ;
-						   :P14_carried_out_by viaf:22214304
-						   ] .
+		 rdfs:label "text of Rogers translation of Wasps"@en ;
+		 :R9i_realises work:1 ;
+		 :P72_has_language <http://id.loc.gov/vocabulary/languages/eng> ;
+		 :R17i_was_created_by [
+		      a :F28_Expression_Creation ;
+		      :P14_carried_out_by viaf:22214304
+		   ] .
 
     # On the publication side, there is a publication expression of the Rogers edition,
     # which incorporates both his edition of the Greek and his translation.
